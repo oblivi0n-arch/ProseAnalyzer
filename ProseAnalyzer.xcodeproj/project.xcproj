@@ -21,6 +21,20 @@
         { "path": "<PRODUCTS>/ProseAnalyzer.app", "id": "11E971FC30BB06F2007671C0", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/Trainer", "id": "11E9721730BB09C8007671C0", "type": "compiled.mach-o.executable", "index": false },
       ],
+    }, {
+      "kind": "folder",
+      "path": "Data",
+      "target-membership": [
+        "ProseAnalyzer",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "ProseAnalyzer",
+          "exclusions": [
+            "toy_sample.csv",
+          ],
+        },
+      ],
     },
   ],
   "targets": [

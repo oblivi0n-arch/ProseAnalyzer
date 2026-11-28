@@ -1,0 +1,41 @@
+text,label
+"The app stores its data in Application Support using SwiftData.",Signal
+"Version 1.27.0 has around 16k lines of code and 580 commits.",Signal
+"The loading state is bound to the conversation thread that started the request.",Signal
+"Undo is available for eight seconds after every destructive action.",Signal
+"The trainer reads a CSV file with two columns: text and label.",Signal
+"Each sentence is classified separately by the Core ML model.",Signal
+"Run the build script before tagging a release.",Signal
+"The parser removes YAML frontmatter and fenced code blocks before analysis.",Signal
+"Localization strings are loaded from a single String Catalog.",Signal
+"The model uses BERT embeddings and a small classifier on top.",Signal
+"This post is about finishing my first project with an AI agent.",Framing
+"Here is how it usually goes when you start a new project.",Framing
+"Before the details, a bit of context about why I built this.",Framing
+"Let me start with a short example.",Framing
+"The next section explains how the pieces fit together.",Framing
+"This is not a tutorial, just what worked for me.",Framing
+"To understand the decision, we need to look at the earlier version first.",Framing
+"Think of it like road signs: they only tell you what matters right where you are.",Framing
+"Below I describe three lessons from the project.",Framing
+"First, a quick note on the scope of this article.",Framing
+"An empty space in the sidebar is not a reason to build a feature.",Reflection
+"Understanding an explanation is not the same as writing the code yourself.",Reflection
+"Bugs live in the gap between how an app should be used and how it can be used.",Reflection
+"Lessons come from consequences, and most consequences show up at the end.",Reflection
+"A feature that does not serve the main idea is probably just a gadget.",Reflection
+"Forgiving the user is not the opposite of predicting their behavior.",Reflection
+"Speed gives you a finished project, but it can skip the slow part of learning.",Reflection
+"The patient user I imagined never existed.",Reflection
+"Standards are cheapest on the first day and most expensive halfway through.",Reflection
+"Finishing teaches you things that starting never will.",Reflection
+"Can you imagine that?!",Filler
+"But I promise it is much more organized now.",Filler
+"Anyway, that is just my opinion and it may not matter to anyone.",Filler
+"Maybe that sounds a bit more philosophical than intended.",Filler
+"It is a powerful, elegant and intuitive tool for your workflow.",Filler
+"I could say a lot more about this, but whatever.",Filler
+"Honestly, I do not even know why I am telling you this.",Filler
+"This amazing solution takes your productivity to the next level.",Filler
+"Well, you know how it goes, things just happen sometimes.",Filler
+"Sorry for the long intro, I got a bit carried away.",Filler
