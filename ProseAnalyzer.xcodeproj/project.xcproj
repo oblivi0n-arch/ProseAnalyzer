@@ -13,11 +13,13 @@
   "files": [
     { "path": "Version.xcconfig", "target-membership": [ "ProseAnalyzer/resources" ] },
     { "kind": "folder", "path": "ProseAnalyzer", "target-membership": [ "ProseAnalyzer" ] },
+    { "kind": "folder", "path": "Trainer", "target-membership": [ "Trainer" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/ProseAnalyzer.app", "id": "11E971FC30BB06F2007671C0", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Trainer", "id": "11E9721730BB09C8007671C0", "type": "compiled.mach-o.executable", "index": false },
       ],
     },
   ],
@@ -56,6 +58,32 @@
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+      },
+    }, {
+      "name": "Trainer",
+      "id": "11E9721630BB09C8007671C0",
+      "product": "Products/Trainer",
+      "product-type": "tool",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        {
+          "kind": "copy",
+          "name": "Copy Files",
+          "relative-path": "/usr/share/man/man1/",
+          "scope": "install",
+        },
+      ],
+      "build-settings": {
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "-",
+        "CODE_SIGN_STYLE": "Automatic",
+        "DEVELOPMENT_TEAM": "DSFF5DJ6C5",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "MACOSX_DEPLOYMENT_TARGET": "14.0",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
       },
