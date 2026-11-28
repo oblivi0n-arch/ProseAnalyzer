@@ -1,0 +1,38 @@
+import CreateML
+import TabularData
+import Foundation
+import NaturalLanguage
+
+enum Config {
+    static let dataPath = "data/labeled.csv"
+    static let modelPath = "Models/ProseAnalyzer.mlmodel"
+    static let classes = ["Signal", "Framing", "Reflection", "Filler"]
+    static let alwaysInTraining: Set<String> = ["made-up"]
+    static let parameters = MLTextClassifier.ModelParameters(
+        validation: .split(strategy: .automatic),
+        algorithm: .transferLearning(.bertEmbedding, revision: nil),
+        language: .english
+        )
+}
+
+func loadDataset() throws -> DataFrame {
+    try DataFrame(contentsOfCSVFile: URL(fileURLWithPath: Config.dataPath))
+}
+
+func printDistribution(of data: DataFrame, title: String) {
+    let labels = data["label", String.self].map { $0 ?? ""}
+    let total = labels.count
+    
+    print("\n\(title): \(total) sentences")
+    for name in Config.classes {
+        let count = labels.filter { $0 == name }.count
+        let percent = total == 0 ? 0 : Double(count) / Double(total) * 100
+        let bar = String(repeating: "█", count: count / 2)
+        print("\(name.padding(toLength: 11, withPad: " ", startingAt: 0)) \(count)  (\(Int(percent))%) \(bar)")
+    }
+    
+    let unknown = labels.filter { !Config.classes.contains($0) }.count
+    if unknown > 0 {
+        print("WARNING: \(unknown) rows contain unknown class")
+    }
+}
