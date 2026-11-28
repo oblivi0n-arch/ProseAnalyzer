@@ -1,0 +1,115 @@
+doc,text,label,note
+sariel-readme,"A local-first SwiftUI app for confronting your own rationalizations, powered by on-device AI (Ollama).",Signal,
+sariel-readme,"Sariel is not a gentle personal-growth coach.",Signal,?
+sariel-readme,"Everything runs on your machine.",Signal,
+sariel-readme,"No account, no server, no telemetry, no third-party dependencies.",Signal,
+sariel-readme,"Small local models tend to hallucinate.",Signal,
+sariel-readme,"Commitments are created deterministically.",Signal,
+sariel-site,"Most self-help apps comfort you, motivate you in soft words, remind you about the habits you should maintain.",Framing,
+sariel-site,"It's not that these apps are 'bad', it's rather a fact that some people have a different approach to self-growth.",Framing,?
+sariel-site,"It lets users see their patterns and confront the truth, by showing it exactly the way it is.",Signal,
+sariel-site,"There are already many habit trackers, but if habits don't stick, the reason could be buried deeper.",Reflection,
+sariel-site,"An initial reads far better small, and it stands out among other apps.",Signal,
+sariel-site,"Is it bad though?",Framing,?
+sariel-site,"It's easy to imagine the app and every part of it, but then comes the code – you can’t really start doing everything at once, can you?",Framing,
+irin-site,"Irin is a remake of StayAwake, my earlier menu bar app.",Signal,? at the boundary with Framing
+irin-site,"It worked, but its name was so forgettable I couldn't remember it myself, its README was chaos, and next to the menu bar apps that already did the same, it looked like a cheap knock-off - bad enough that I deleted the repo.",Framing,? at the boundary with Filler
+irin-site,"The need stayed: sometimes a long download or build has to finish and the Mac must not fall asleep.",Signal,
+irin-site,"So I started again from the metaphor itself: using the caffeinate command is really like a guard watching over a laptop so it doesn't sleep.",Framing,?
+irin-site,"This time the name comes with an identity, so it's easy to remember even though it's unusual.",Signal,? at the boundary with Filler
+irin-site,"Small by design, built with discipline.",Framing,? at the boundary with Signal
+irin-site,"Irin is small on purpose, and that’s what makes it work.",Framing,? at the boundary with Reflection
+irin-site,"The app has a single job — keeping the Mac awake for a set time — so anything that doesn’t serve that goal stays out.",Signal,
+irin-site,"When a small utility tries to do too much, it loses the exact simplicity that made it useful in the first place.",Reflection,
+irin-site,"Building it in two days also let me apply everything I had learned over the previous months in one clean codebase: SemVer, Conventional Commits, a separate branch for every release, and a strict separation between business logic and SwiftUI views.",Signal,
+irin-site,"Even the changelog came out of my own tooling - assembled deterministically by Ashira (another project of mine).",Signal,? at the boundary with Reflection
+irin-site,"One folder per responsibility, design tokens instead of raw hardcoded values, a single version file as the source of truth, and a single constant for the app name (IrinApp.appName) referenced by views instead of hardcoded strings.",Signal,
+irin-site,"Most apps like this, caffeinate’s menu bar cousins included, live in a compact menu.",Framing,? at the boundary with Reflection
+irin-site,"Compact menus are fine - until you open one tired, late at night, and hit the wrong option, or squint to read it.",Reflection,
+irin-site,"That alone wouldn’t justify a panel this big, right?",Framing,
+irin-site,"So here’s a stronger reason: Irin has exactly one job.",Signal,
+irin-site,"I chose a borderless panel, 680 points wide, centred under the menu bar of the screen that was clicked.",Signal,
+site-log-dev,"This post is about finishing my first project with AI agent and conclusions.",Framing,
+site-log-dev,"It describes the work on Sariel project and I make references to it, only some small parts could require reading about the project first, but it's not crucial to understand my words.",Framing,? at the boundary with Filler (scope disclaimer)
+site-log-dev,"Here's how it usually goes when you start: you notice what code could let you build - something truly your own.",Framing,
+site-log-dev,"Then comes the learning curve: which language to pick, a blank file in the IDE and trouble with starting, a small bug that eats a whole evening.",Framing,? generic narrative setup rather than a concrete fact
+site-log-dev,"Then you realize someone has already built a similar app so you give it up.",Framing,
+site-log-dev,"But hey, here comes AI - your saviour - and the question has changed in a subtle way.",Framing,? at the boundary with Filler (rhetorical flourish)
+site-log-dev,"It's no longer 'how to build this?' but 'how to use AI to build this?'.",Reflection,? at the boundary with Framing; inner quotes may confuse the sentence tokenizer
+site-log-dev,"The obvious temptation is to let AI write the whole thing.",Framing,? at the boundary with Reflection
+site-log-dev,"I tried not to.",Signal,? very short and at the boundary with Framing
+site-log-dev,"Sariel, my first big project, was an individual project I did in place of a university internship - built iteratively, one step at a time, with an instruction for Claude to explain every line it wrote.",Signal,
+site-log-dev,"Some smaller pieces I wrote myself, but most of the code came from Claude.",Signal,
+site-log-dev,"And understanding an explanation is not the same as writing the code yourself.",Reflection,
+site-log-dev,"When every step takes minutes, it's always easier to think about the next feature than to stay with the current one.",Reflection,
+site-log-dev,"Without really noticing, I spent more attention on what came next than on the code itself.",Reflection,? at the boundary with Signal (self-observation)
+site-log-dev,"That turned into a lesson of its own.",Framing,
+site-log-dev,"I did learn some code along the way: I know how localization works, what modifiers do, how to build a view, why you'd reach for a guard.",Signal,
+site-log-dev,"But I understand it in pieces, not as a whole.",Reflection,? at the boundary with Signal (self-assessment)
+site-log-dev,"Put me in front of an empty file and ask me to write something like Sariel on my own, and I couldn't - not yet.",Signal,? at the boundary with Reflection (illustrates the previous claim)
+site-log-dev,"At a first glance it looks like a wasted time, right?",Framing,? rhetorical question that sets up a counterargument; at the boundary with Filler
+site-log-dev,"It just looks like I got a fish instead of learning how to use a fishing rod - but I can't say that either (also that's why I decided to write this post in the first place XD).",Framing,? analogy plus a parenthetical aside; at the boundary with Filler
+site-log-dev,"What AI really gave me was a finished project, and finishing it taught me what happens around the code: how to version it, how to keep it in order, when to work on a branch, and when not to build something at all.",Signal,? thesis of the post; at the boundary with Reflection
+site-log-dev,"I'm going to write code for a living, so it's not a trade I want to keep making - even my own conscience won't let me.",Reflection,? stance with a rhetorical flourish; at the boundary with Filler
+site-log-dev,"But it's an honest picture of my first four months with code this year.",Framing,? scope statement; at the boundary with Filler
+site-log-dev,"To be fair, I had built small things on my own before, but this year is when I truly started as a future developer.",Filler,? hedge with some concrete content; at the boundary with Signal
+site-log-dev,"This summer I made Sariel, a macOS app for managing your self-growth.",Signal,
+site-log-dev,"Truly my first project of such a size that I fully focused on.",Signal,? sentence fragment; at the boundary with Filler
+site-log-dev,"About a month, 8 hours a day.",Signal,
+site-log-dev,"The code was written mostly by Claude, only Sonnet, which never saw the whole project at once; I kept the big picture myself - easy enough when you work on it every day, plus a few notes in Apple Notes.",Signal,
+site-log-dev,"No documentation during the work; I wrote it only after the end, as part of the project's assessment.",Signal,
+site-log-dev,"As of v1.27.0, Sariel has around 16k lines and 580 commits.",Signal,
+site-log-dev,"The full story is on its page - here I only want what it taught me.",Framing,
+site-log-dev,"Honestly: without AI I'd probably have dropped it halfway.",Reflection,? counterfactual self-assessment; at the boundary with Signal
+site-log-dev,"Not because of one hard problem, but because of many small ones - a bug nobody on the internet seems to have had, a week without progress, a quiet doubt whether it will ever work as I want it to, and the most common doubt - is the app truly worth the struggle?",Reflection,? at the boundary with Framing; ends with a question mark
+site-log-dev,"Yes, at some point the last one wasn't a question, because after all I was doing this specific project for university, but the whole idea of an app like this is still mine, and I started creating it before I thought of turning it into an individual project for the studies.",Filler,? defensive hedge; contains a little concrete content
+site-log-dev,"Coming back to my previous point - making a project solo, with nobody waiting for the result, that's usually enough to stop.",Reflection,? at the boundary with Framing
+site-log-dev,"And lessons don't come halfway.",Reflection,
+site-log-dev,"They come from consequences, and most consequences show up at the end, when a decision from the first week finally costs you something.",Reflection,
+site-log-dev,"AI got me to the end in a month, so I met them within weeks.",Reflection,? at the boundary with Signal
+site-log-dev,"Some of them I might otherwise have met years later.",Reflection,
+site-log-dev,"Sariel got its shared components and its second language late, halfway through.",Signal,
+site-log-dev,"Every existing text had to be pushed through the localization layer afterwards, and I was still fixing missed strings in v1.27.0 - work that was meant to be done by v1.0.0.",Signal,
+site-log-dev,"The ""double work"" of setting it up on day one would have been far cheaper than the jump later.",Reflection,
+site-log-dev,"Same thing for making shared components - at some point I realized that the buttons are various depending on what screen you are currently on.",Signal,
+site-log-dev,"Going to another place in the app felt like stepping in a whole different region XD",Framing,? analogy; at the boundary with Filler; no terminal punctuation in the source so the tokenizer may merge it with the next sentence
+site-log-dev,"That's why standardization matters and it should be established in the beginning + using shared components instead of making a 'new' but same button every time.",Reflection,
+site-log-dev,"I used Conventional Commits from day one, semver only later.",Signal,
+site-log-dev,"It's the first project I even used this two things, so it might look a bit chaotic (but I promise in newer projects it's much more organized now:3).",Filler,? aside with a little concrete content; at the boundary with Signal
+site-log-dev,"For a long time a tag went straight onto the feature commit and the app's version number wasn't bumped at all.",Signal,
+site-log-dev,"And v1.0.0 came too early: if localization fixes still land in v1.27.0, the first stable version wasn't really stable as it seemed.",Reflection,? factual premise plus a judgment; at the boundary with Signal; version numbers contain dots
+site-log-dev,"Moreover, it lacked an icon - yep, you've read that right.",Signal,? fact with a flourish; at the boundary with Filler
+site-log-dev,"The most significant stage of releasing an app, released without an icon.",Filler,? repeats the previous sentence; sentence fragment
+site-log-dev,"Can you imagine that?!",Filler,
+site-log-dev,"I learned my lesson.",Filler,? content-free summary; at the boundary with Reflection
+site-log-dev,"Next time, much wider testing before the version that's supposed to mean ""done"" (and an app icon obviously).",Reflection,? lesson with a concrete resolution; at the boundary with Signal
+site-log-dev,"Sariel didn't use branches and the whole work was trunk-based, and I had a reason for this.",Signal,
+site-log-dev,"I associated them with teamwork, but in my next project I realized I was wrong partly - the branches are used in the teamwork, as everyone can work on something different at the same time, however in solo work it still has an advantage.",Reflection,? at the boundary with Signal
+site-log-dev,"I learnt these two reasons in my other work called Ashira:",Framing,? ends with a colon and introduces bullets
+site-log-dev,"if a feature or a refactor turns out impossible or not worth it, I delete the branch and main never knew.",Signal,
+site-log-dev,"No resetting commits, no struggling with undoing hundred of code lines - it's that easy.",Signal,? at the boundary with Filler
+site-log-dev,"twice, halfway through a feature on a branch, I found a critical bug: back to main, a hotfix branch, a separate release - whatever state the feature was in.",Signal,
+site-log-dev,"Still it's worth to note, that the whole usefulness of branches depends on a project - it is an extra work when you literally only experiment with something or the app is really small.",Reflection,? qualifier; at the boundary with Framing
+site-log-dev,"But in bigger projects?",Framing,? very short rhetorical question
+site-log-dev,"It will save you more than once.",Reflection,? at the boundary with Filler
+site-log-dev,"Sariel has a meditation module.",Signal,
+site-log-dev,"It's polished, it even fits the app's idea of a pause for reflection... and honestly, it exists because the sidebar had an empty spot.",Signal,? contains an ellipsis the tokenizer may split on
+site-log-dev,"Apps that do meditation well already exist, and who even meditates on a laptop in a first place?",Reflection,? argument in the form of a question; at the boundary with Filler; the trailing XD was dropped as too short
+site-log-dev,"Compare it with Vent module [see in ADR10 on project's site]: a place to let things out, never saved anywhere - the text never even reached the database.",Signal,
+site-log-dev,"I removed it after a few days, because nobody would trust an unknown app from an unknown developer with such a thing.",Signal,
+site-log-dev,"Vent left for a reason; meditation stayed without one.",Reflection,? contrast that states a lesson; at the boundary with Signal
+site-log-dev,"An empty space is not a reason.",Reflection,
+site-log-dev,"So how do I use that information now?",Framing,
+site-log-dev,"No matter how the feature sounds amazing, if it doesn't suit the main idea of the app, it's probably only a gadget that a user might only use once to see how it works, then end up wasting a space.",Reflection,
+site-log-dev,"When I finally started writing the documentation, I described each feature the way I thought it worked - and checking it, I kept finding things that didn't: edge cases, wrong behavior, visual bugs.",Signal,
+site-log-dev,"That's on me.",Filler,? at the boundary with Reflection
+site-log-dev,"I had tested far less than I believed and now I put much more effort into it.",Reflection,? at the boundary with Signal
+site-log-dev,"Most people learn code first, and the work around it - versions, branches, when not to build something - in their first job.",Framing,? sets up a contrast; at the boundary with Reflection
+site-log-dev,"I got it the other way around.",Signal,? at the boundary with Framing
+site-log-dev,"I don't recommend any specific path in this post as every single of them has its own pros and cons, but in this path I took I feel like I basically skipped the most important part.",Reflection,? hedge plus a conclusion; at the boundary with Filler
+site-log-dev,"The code itself.",Reflection,? sentence fragment; at the boundary with Filler
+site-log-dev,"Of course, doing something in weeks instead of years is nice, but where's fun in that?",Reflection,? rhetorical question carrying a stance; at the boundary with Filler
+site-log-dev,"It's like letting someone else finish your Dark Souls play-through and the only thing you got from it is the achievement for getting an ending.",Reflection,? analogy that is itself the conclusion
+site-log-dev,"Debugging things for hours may sound like a masochism when you have AI just at the reach, but at least it makes your brain work.",Reflection,
+site-log-dev,"You won't have to learn the theory by remembering whole documentation about environment - the knowledge is embed in your muscle memory as you spent hours on making one thing just to work.",Reflection,
+site-log-dev,"Isn't that nice?",Filler,? at the boundary with Framing
