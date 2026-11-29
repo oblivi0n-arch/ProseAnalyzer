@@ -4,7 +4,7 @@ import Foundation
 import NaturalLanguage
 
 enum Config {
-    static let dataPath = "data/labeled.csv"
+    static let dataPath = "data/labeled_v2.csv"
     static let modelPath = "Models/ProseAnalyzer.mlmodel"
     static let classes = ["Signal", "Framing", "Filler"]
     static let labelMap: [String: String] = ["Reflection": "Signal"]

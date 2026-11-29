@@ -40,7 +40,13 @@
         {
           "target": "ProseAnalyzer",
           "exclusions": [
+            "labeled_v2.csv",
             "toy_sample.csv",
+          ],
+        }, {
+          "build-phase": "ProseAnalyzer/compile-sources",
+          "inclusions": [
+            "labeled_v2.csv",
           ],
         },
       ],
