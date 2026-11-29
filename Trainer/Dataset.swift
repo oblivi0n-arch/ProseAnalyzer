@@ -14,7 +14,7 @@ enum Config {
         algorithm: .transferLearning(.bertEmbedding, revision: nil),
         language: .english
         )
-    static let useSynthetic = false
+    static let useSynthetic = true
 }
 
 func loadDataset() throws -> DataFrame {
