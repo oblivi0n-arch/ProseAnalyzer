@@ -2,6 +2,13 @@ import CreateML
 import TabularData
 import Foundation
 import NaturalLanguage
+import MLX
+
+func probeMLX() {
+    let a = MLXArray([1.0, 2.0, 3.0] as [Float])
+    let b = a * 2 + 1
+    print(b)
+}
 
 func probeEmbedding() {
     guard let embedding = NLEmbedding.sentenceEmbedding(for: .english) else {
@@ -43,6 +50,8 @@ case "export":
     try exportModel(from: data)
 case "probe":
     probeSamples(data)
+case "mlx":
+    probeMLX()
 default:
     print("Usage: Trainer [eval|export]")
 }
