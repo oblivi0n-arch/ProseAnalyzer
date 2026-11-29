@@ -6,6 +6,11 @@ struct ContentView: View {
     
     var body: some View {
         VStack {
+            Text("Prose Analyzer")
+                .font(.headline)
+                .foregroundStyle(.secondary)
+                .padding(.top, -8)
+            
             TextEditor(text: $text)
                 .scrollContentBackground(.hidden)
                 .border(.white)
@@ -26,7 +31,9 @@ struct ContentView: View {
             }
         }
         .padding()
-        .background(Color.black)
+        .background(Color.black.ignoresSafeArea())
+        .frame(minWidth: 600, minHeight: 500)
+        .ignoresSafeArea()
     }
     
     func analyze() {
