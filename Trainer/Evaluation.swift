@@ -17,11 +17,9 @@ struct EvaluationResult {
 }
 
 func crossValidate(_ input: DataFrame) throws -> EvaluationResult {
-    let data = Config.useSynthetic
-        ? input
-    : DataFrame(input.filter(on: "doc", String.self) { !$0!.hasPrefix("made-up") })
+    let data = applySyntheticPolicy(input)
     let docs = Set(data["doc", String.self].compactMap { $0 })
-        .subtracting(Config.alwaysInTraining)
+        .filter { !$0.hasPrefix("made-up") }
         .sorted()
     
     var confusion: Confusion = [:]
