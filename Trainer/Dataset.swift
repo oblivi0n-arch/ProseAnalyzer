@@ -8,13 +8,12 @@ enum Config {
     static let modelPath = "Models/ProseAnalyzer.mlmodel"
     static let classes = ["Signal", "Framing", "Filler"]
     static let labelMap: [String: String] = ["Reflection": "Signal"]
-    static let alwaysInTraining: Set<String> = ["made-up", "made-up-2"]
     static let parameters = MLTextClassifier.ModelParameters(
         validation: .split(strategy: .automatic),
         algorithm: .transferLearning(.bertEmbedding, revision: nil),
         language: .english
         )
-    static let useSynthetic = true
+    static let includeSynthetic: Set<String> = []
 }
 
 func loadDataset() throws -> DataFrame {
@@ -45,4 +44,11 @@ func printDistribution(of data: DataFrame, title: String) {
     if unknown > 0 {
         print("WARNING: \(unknown) rows contain unknown class")
     }
+}
+
+func applySyntheticPolicy(_ input: DataFrame) -> DataFrame {
+    DataFrame(input.filter(on: "doc", String.self) { doc in
+        let name = doc ?? ""
+        return !name.hasPrefix("made-up") || Config.includeSynthetic.contains(name)
+    })
 }
