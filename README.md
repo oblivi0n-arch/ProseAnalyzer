@@ -112,3 +112,9 @@ This project relies on the following third-party Swift packages:
 
 - **[mlx-swift](https://github.com/ml-explore/mlx-swift)** — Apple Machine Learning Research (MIT License)
 - **[swift-numerics](https://github.com/apple/swift-numerics)** — Apple Inc. (Apache License 2.0)
+
+## License
+
+© 2026 oblivi0n-arch. All rights reserved.
+
+This covers the source code. None of it may be copied, changed or redistributed without written permission.
