@@ -24,9 +24,10 @@ printDistribution(of: data, title: "Dataset")
 
 switch mode {
 case "eval":
-    let confusion = try crossValidate(data)
-    printMetrics(confusion)
-    printConfusion(confusion)
+    let result = try crossValidate(data)
+    printMetrics(result.confusion)
+    printConfusion(result.confusion)
+    printMistakes(result.mistakes, truth: "Framing")
 case "export":
     try exportModel(from: data)
 default:
