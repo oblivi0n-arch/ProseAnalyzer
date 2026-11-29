@@ -1,6 +1,17 @@
 import CreateML
 import TabularData
 import Foundation
+import NaturalLanguage
+
+func probeEmbedding() {
+    guard let embedding = NLEmbedding.sentenceEmbedding(for: .english) else {
+        print("No English sentence embedding on this system")
+        return
+    }
+    print("dimension: \(embedding.dimension)")
+    let v = embedding.vector(for: "Everything runs on your machine.")
+    print("vector: \(v?.count ?? -1) values, first 3: \(v?.prefix(3) ?? [])")
+}
 
 func exportModel(from data: DataFrame) throws {
     let model = try MLTextClassifier(
@@ -30,6 +41,8 @@ case "eval":
     printMistakes(result.mistakes, truth: "Framing")
 case "export":
     try exportModel(from: data)
+case "probe":
+    probeSamples(data)
 default:
     print("Usage: Trainer [eval|export]")
 }
