@@ -21,13 +21,16 @@ func crossValidate(_ data: DataFrame) throws -> Confusion {
             parameters: Config.parameters
         )
 
+        var foldCorrect = 0, foldTotal = 0
         for row in testPart.rows {
             guard let text = row["text", String.self],
                   let truth = row["label", String.self],
                   let predicted = try? model.prediction(from: text) else { continue }
             confusion[truth, default: [:]][predicted, default: 0] += 1
+            foldTotal += 1
+            if truth == predicted { foldCorrect += 1 }
         }
-        print("Fold \(heldOut): \(testPart.rows.count) test sentences")
+        print("Fold \(heldOut): \(foldCorrect) from \(foldTotal) hits")
     }
     return confusion
 }
@@ -46,4 +49,18 @@ func printMetrics(_ confusion: Confusion) {
         print("\(name.padding(toLength: 12, withPad: " ", startingAt: 0)) \(Int(precision * 100))%       \(Int(recall * 100))%     \(actual)")
     }
     print("\nOverall accuracy: \(total == 0 ? 0 : correct * 100 / total)% (\(correct) from \(total))")
+    let majority = Config.classes.map { confusion[$0]?.values.reduce(0, +) ?? 0 }.max() ?? 0
+    print("Base (always the largest class): \(total == 0 ? 0 : majority * 100 / total)%")
+}
+
+func printConfusion(_ confusion: Confusion) {
+    func cell(_ text: String, _ width: Int) -> String {
+        text.padding(toLength: width, withPad: " ", startingAt: 0)
+    }
+    print("\nrow = ground truth class, column = predicted class")
+    print(cell("", 13) + Config.classes.map { cell($0, 11) }.joined())
+    for truth in Config.classes {
+        let cells = Config.classes.map { cell(String(confusion[truth]?[$0] ?? 0), 11) }.joined()
+        print(cell(truth, 13) + cells)
+    }
 }

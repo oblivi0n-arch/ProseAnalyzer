@@ -24,7 +24,9 @@ printDistribution(of: data, title: "Dataset")
 
 switch mode {
 case "eval":
-    printMetrics(try crossValidate(data))
+    let confusion = try crossValidate(data)
+    printMetrics(confusion)
+    printConfusion(confusion)
 case "export":
     try exportModel(from: data)
 default:
