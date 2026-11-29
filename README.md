@@ -117,4 +117,4 @@ This project relies on the following third-party Swift packages:
 
 © 2026 oblivi0n-arch. All rights reserved.
 
-This covers the source code. None of it may be copied, changed or redistributed without written permission.
+This covers the source code. None of it may be copied, changed or redistributed without written permission. Training data derived from personal writings and project notes is excluded from any open redistribution. Third-party dependencies remain governed by their respective licenses listed in [Dependencies](#dependencies).
