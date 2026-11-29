@@ -15,6 +15,9 @@ A sentence classifier for technical writing, trained and evaluated entirely in S
 <!-- quieta:built-with -->
 - SwiftUI
 - CreateML
+- MLX
+- MLXNN
+- MLXOptimizers
 - NaturalLanguage
 - TabularData
 <!-- /quieta:built-with -->
@@ -50,23 +53,35 @@ The first design had a fourth class, **Reflection** (a conclusion or lesson abou
 
 ## Results
 
-Leave-one-document-out on the real documents only. Numbers from default configuration:
+Leave-one-document-out across all 10 documents in the updated dataset (283 sentences; synthetic documents remain in training folds while each document is evaluated held-out). Best configuration (`MLX`, class-weighted `Linear` head on `NLEmbedding`):
 
 | Class | Precision | Recall | Sentences |
-|---|---|---|---|
-| Signal | 68% | 74% | 106 |
-| Framing | 39% | 37%| 53 |
-| Filler | 0%| 0% | 7 |
+| :--- | :---: | :---: | :---: |
+| Signal | 83% | 84% | 204 |
+| Framing | 44% | 46% | 50 |
+| Filler | 34% | 31% | 29 |
 
-Accuracy: 59% (99 from 166). Baseline (always the largest class): 63%. Macro F1: 36%.
+Accuracy: 72% (204 from 283). Baseline (always the largest class): 72%. Macro F1: 53%.
+
+### Comparison Across Dataset Versions & Heads
+
+| Metric | v1 Dataset: Create ML | v1 Dataset: MLX (Linear) | v2 Dataset: Create ML | v2 Dataset: MLX (Linear) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Accuracy** | 59% (99/166) | 48% (80/166) | 64% (182/283) | **72% (204/283)** |
+| **Signal F1** | ~71% | ~60% | ~80% | **~83%** |
+| **Framing F1** | ~38% | ~29% | ~33% | **~45%** |
+| **Filler F1** | 0% | 0% | ~13% | **~32%** |
+| **Macro F1** | 36% | 29% | 42% | **53%** |
+
+*(v1 baseline: 63% majority-class accuracy across 166 real sentences; random 3-class recall baseline: ~33%.)*
 
 What the experiments showed:
 
-- **The model does not clearly beat the baseline.** Macro F1 stays only a few points above guessing across all runs, so I treat this as a measurement and a starting point, not a working product.
-- **Synthetic data hurt.** With synthetic Filler in training, the model predicted Filler for roughly a third of all sentences, because casual first-person style became a shortcut for the class. Removing it improved results.
-- **Many errors are boundary cases.** Most misclassified Framing sentences are scenarios or short slogans that are also defensible as Signal or Filler. Several of my own labels are marked `?`.
-- **Sentences are classified without context.** A sentence's role often depends on the one before it.
-- Training is deterministic: two identical runs produced identical results.
+- **Label boundaries mattered more than architecture.** Tightening class definitions (moving concrete architectural facts and design decisions from `Framing` into `Signal`, and subjective/meta-asides into `Filler`) lifted Macro F1 across both Create ML (36% → 42%) and MLX (29% → 53%).
+- **Diverse synthetic data helped once shortcuts were removed.** Earlier synthetic `Filler` examples caused over-prediction because casual first-person phrasing acted as a shortcut. Rewriting and balancing synthetic examples across registers—alongside class weighting in MLX—allowed `Filler` to be detected (34% precision, 31% recall) without collapsing `Signal`.
+- **A simple linear head outperformed deeper or context-concatenated variants.** Concatenating the previous sentence vector (`[prevVec, currVec]`) or adding a hidden MLP layer dropped Macro F1 to ~43–44% due to higher dimensionality relative to ~280 training examples.
+- **Single-sentence embeddings remain the main ceiling.** Sentences are still classified from frozen `NLEmbedding` vectors without broader paragraph or document structure, so boundary cases between `Framing` and `Signal` remain the primary source of errors.
+- Training is deterministic: identical runs produce identical weights and predictions.
 
 ## Limitations
 
@@ -90,3 +105,10 @@ What the experiments showed:
 2. Edit Scheme, Run, Options: set the working directory to the repository root.
 3. Edit Scheme, Run, Arguments: pass `eval` (cross-validation and metrics) or `export` (train on all data and write the model to `Models/`).
 4. Settings live in one place, `Trainer/Dataset.swift` (`Config`): classes, label map, synthetic data policy and model parameters.
+
+## Dependencies
+
+This project relies on the following third-party Swift packages:
+
+- **[mlx-swift](https://github.com/ml-explore/mlx-swift)** — Apple Machine Learning Research (MIT License)
+- **[swift-numerics](https://github.com/apple/swift-numerics)** — Apple Inc. (Apache License 2.0)
