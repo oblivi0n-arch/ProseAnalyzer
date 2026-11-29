@@ -17,11 +17,12 @@ struct ContentView: View {
                 }
             
             HStack {
-                Button("Analyze") {
+                Button(isAnalyzing ? "Analyzing..." : "Analyze") {
                     analyze()
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
+                .disabled(isAnalyzing)
             }
         }
         .padding()
@@ -30,7 +31,12 @@ struct ContentView: View {
     
     func analyze() {
         guard isAnalyzing == false else { return }
-        //analyze the user input
+        isAnalyzing = true
+
+        Task {
+            try? await Task.sleep(for: .seconds(4))
+            isAnalyzing = false
+        }
     }
 }
 
