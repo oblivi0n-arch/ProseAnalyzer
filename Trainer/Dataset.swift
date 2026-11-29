@@ -13,7 +13,8 @@ enum Config {
         algorithm: .transferLearning(.bertEmbedding, revision: nil),
         language: .english
         )
-    static let includeSynthetic: Set<String> = []
+    static let syntheticPrefixes = ["made-up", "synthetic"]
+    static let includeSynthetic: Set<String> = ["synthetic-post-01", "synthetic-post-02", "synthetic-post-03", "synthetic-post-04"]
 }
 
 func loadDataset() throws -> DataFrame {
@@ -46,9 +47,13 @@ func printDistribution(of data: DataFrame, title: String) {
     }
 }
 
+func isSynthetic(_ doc: String) -> Bool {
+    Config.syntheticPrefixes.contains { doc.hasPrefix($0) }
+}
+
 func applySyntheticPolicy(_ input: DataFrame) -> DataFrame {
     DataFrame(input.filter(on: "doc", String.self) { doc in
         let name = doc ?? ""
-        return !name.hasPrefix("made-up") || Config.includeSynthetic.contains(name)
+        return !isSynthetic(name) || Config.includeSynthetic.contains(name)
     })
 }
