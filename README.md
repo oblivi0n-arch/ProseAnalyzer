@@ -53,35 +53,40 @@ The first design had a fourth class, **Reflection** (a conclusion or lesson abou
 
 ## Results
 
-Leave-one-document-out across all 10 documents in the updated dataset (283 sentences; synthetic documents remain in training folds while each document is evaluated held-out). Best configuration (`MLX`, class-weighted `Linear` head on `NLEmbedding`):
+Leave-one-document-out over the 6 real documents in `labeled_v2.csv`
+(241 sentences). The 4 synthetic posts (42 sentences) are used for
+training only and are never held out.
 
-| Class | Precision | Recall | Sentences |
+| Metric | Create ML | MLX (class-weighted linear head on NLEmbedding) | Baseline (always Signal) |
 | :--- | :---: | :---: | :---: |
-| Signal | 83% | 84% | 204 |
-| Framing | 44% | 46% | 50 |
-| Filler | 34% | 31% | 29 |
+| Accuracy | 67.2% (162/241) | 73.4% (177/241) | 76.3% |
+| Signal F1 | 81.5% | 84.5% | 86.6% |
+| Framing F1 | 35.4% | 47.7% | 0% |
+| Filler F1 | 20.0% | 18.8% | 0% |
+| Macro F1 | 45.6% | 50.3% | 28.9% |
 
-Accuracy: 72% (204 from 283). Baseline (always the largest class): 72%. Macro F1: 53%.
+Earlier dataset (v1, 166 sentences, 5 documents, baseline 63.9%):
+Create ML 59.6%, MLX 47.6–48.8% accuracy.
 
-### Comparison Across Dataset Versions & Heads
+What the numbers show:
 
-| Metric | v1 Dataset: Create ML | v1 Dataset: MLX (Linear) | v2 Dataset: Create ML | v2 Dataset: MLX (Linear) |
-| :--- | :---: | :---: | :---: | :---: |
-| **Accuracy** | 59% (99/166) | 48% (80/166) | 64% (182/283) | **72% (204/283)** |
-| **Signal F1** | ~71% | ~60% | ~80% | **~83%** |
-| **Framing F1** | ~38% | ~29% | ~33% | **~45%** |
-| **Filler F1** | 0% | 0% | ~13% | **~32%** |
-| **Macro F1** | 36% | 29% | 42% | **53%** |
+- Neither model beats the always-Signal baseline on accuracy. Both beat it
+  on macro F1, i.e. they carry some information about Framing and Filler.
+- MLX is ahead of Create ML on v2, but behind it on v1, and it also uses
+  class weights while Create ML does not. The ranking is not established.
+- Filler has 12 real sentences (MLX found 3, Create ML 4, with many false
+  alarms). No conclusion can be drawn about it.
+- Two documents make up 70% of the evaluated sentences.
+- Class definitions, class weights and epochs were chosen while looking at
+  these same folds, so the numbers are optimistic. The reserved final test
+  sentence has not been used.
+- v1 and v2 are not directly comparable (different data and class definitions).
+- Create ML runs are deterministic. MLX is not seeded yet; v1 runs gave
+  79–81 correct out of 166.
 
-*(v1 baseline: 63% majority-class accuracy across 166 real sentences; random 3-class recall baseline: ~33%.)*
-
-What the experiments showed:
-
-- **Label boundaries mattered more than architecture.** Tightening class definitions (moving concrete architectural facts and design decisions from `Framing` into `Signal`, and subjective/meta-asides into `Filler`) lifted Macro F1 across both Create ML (36% → 42%) and MLX (29% → 53%).
-- **Diverse synthetic data helped once shortcuts were removed.** Earlier synthetic `Filler` examples caused over-prediction because casual first-person phrasing acted as a shortcut. Rewriting and balancing synthetic examples across registers—alongside class weighting in MLX—allowed `Filler` to be detected (34% precision, 31% recall) without collapsing `Signal`.
-- **A simple linear head outperformed deeper or context-concatenated variants.** Concatenating the previous sentence vector (`[prevVec, currVec]`) or adding a hidden MLP layer dropped Macro F1 to ~43–44% due to higher dimensionality relative to ~280 training examples.
-- **Single-sentence embeddings remain the main ceiling.** Sentences are still classified from frozen `NLEmbedding` vectors without broader paragraph or document structure, so boundary cases between `Framing` and `Signal` remain the primary source of errors.
-- Training is deterministic: identical runs produce identical weights and predictions.
+Hypothesis (not tested): classifying each sentence in isolation from frozen
+`NLEmbedding` vectors is probably the main ceiling, since Framing/Signal
+boundary cases are the most common errors.
 
 ## Limitations
 
