@@ -6,17 +6,26 @@ import NaturalLanguage
 enum Config {
     static let dataPath = "data/labeled.csv"
     static let modelPath = "Models/ProseAnalyzer.mlmodel"
-    static let classes = ["Signal", "Framing", "Reflection", "Filler"]
-    static let alwaysInTraining: Set<String> = ["made-up"]
+    static let classes = ["Signal", "Framing", "Filler"]
+    static let labelMap: [String: String] = ["Reflection": "Signal"]
     static let parameters = MLTextClassifier.ModelParameters(
         validation: .split(strategy: .automatic),
         algorithm: .transferLearning(.bertEmbedding, revision: nil),
         language: .english
         )
+    static let includeSynthetic: Set<String> = []
 }
 
 func loadDataset() throws -> DataFrame {
-    try DataFrame(contentsOfCSVFile: URL(fileURLWithPath: Config.dataPath))
+    var data = try DataFrame(contentsOfCSVFile: URL(fileURLWithPath: Config.dataPath))
+    guard !Config.labelMap.isEmpty else { return data }
+    let mapped = data["label", String.self].map { label -> String in
+        let name = label ?? ""
+        return Config.labelMap[name] ?? name
+    }
+    data.removeColumn("label")
+    data.append(column: Column(name: "label", contents: mapped))
+    return data
 }
 
 func printDistribution(of data: DataFrame, title: String) {
@@ -35,4 +44,11 @@ func printDistribution(of data: DataFrame, title: String) {
     if unknown > 0 {
         print("WARNING: \(unknown) rows contain unknown class")
     }
+}
+
+func applySyntheticPolicy(_ input: DataFrame) -> DataFrame {
+    DataFrame(input.filter(on: "doc", String.self) { doc in
+        let name = doc ?? ""
+        return !name.hasPrefix("made-up") || Config.includeSynthetic.contains(name)
+    })
 }
