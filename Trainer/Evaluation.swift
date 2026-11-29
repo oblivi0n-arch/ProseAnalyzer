@@ -4,7 +4,10 @@ import Foundation
 
 typealias Confusion = [String: [String: Int]]   // [true][predicted] = sentences count
 
-func crossValidate(_ data: DataFrame) throws -> Confusion {
+func crossValidate(_ input: DataFrame) throws -> Confusion {
+    let data = Config.useSynthetic
+        ? input
+        : DataFrame(input.filter(on: "doc", String.self) { $0 != "made-up" })
     let docs = Set(data["doc", String.self].compactMap { $0 })
         .subtracting(Config.alwaysInTraining)
         .sorted()
