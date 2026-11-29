@@ -52,6 +52,19 @@ case "probe":
     probeSamples(data)
 case "mlx":
     probeMLX()
+case "mlx-eval":
+    let result = crossValidateMLX(data)
+    printMetrics(result.confusion)
+    printConfusion(result.confusion)
+    printMistakes(result.mistakes, truth: "Framing")
+case "mlx-sanity":
+    let samples = buildSamples(from: applySyntheticPolicy(data))
+    let model = trainHead(samples)
+    let predictions = predict(model, samples)
+    let hits = zip(samples, predictions).filter { pair in
+        pair.0.label == Config.classes[pair.1]
+    }.count
+    print("in-sample accuracy: \(hits) from \(samples.count)")
 default:
     print("Usage: Trainer [eval|export]")
 }
