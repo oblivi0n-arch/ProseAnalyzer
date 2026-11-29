@@ -13,5 +13,6 @@ struct ProseAnalyzerApp: App {
         WindowGroup {
             ContentView()
         }
+        .windowStyle(.hiddenTitleBar)
     }
 }
