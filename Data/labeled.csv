@@ -153,3 +153,55 @@ made-up,"At the end of the day, code is just code.",Filler,platitude
 made-up,"Sometimes you just have to step back and look at the bigger picture.",Filler,platitude
 made-up,"You never really know how things are going to turn out until you actually see them happen in front of you.",Filler,platitude
 made-up,"When all is said and done, everything usually finds a way to sort itself out one way or another.",Filler,platitude
+ashira-readme,"Ashira is a macOS app that takes part of a large project off a solo developer's mind - what was done, where it stands, and why.",Signal,
+ashira-readme,"The everyday part doesn't wait to be opened: it sits in the menu bar, beside whatever editor you use.",Signal,
+ashira-readme,"The main window is where you step back to see the whole project.",Signal,
+ashira-readme,"A project starts small and fits in your head.",Framing,
+ashira-readme,"Then it grows past it: what was done, where it stands, why the code looks the way it does - and after a few weeks away, where was I?",Framing,
+ashira-readme,"Teams have whole ecosystems of tools for this.",Framing,
+ashira-readme,"A solo developer is left with two halves: a notes app like Obsidian knows why, but not the code; a git client like Fork or Tower knows the code, but not why.",Signal,? at the boundary with Framing
+ashira-readme,"It reads what it can from your code and git, so you don't have to write it down.",Signal,
+ashira-readme,"What only you know - the reasons, the decisions - stays yours to write.",Signal,
+ashira-readme,"Your IDE is a variable.",Signal,? at the boundary with Framing
+ashira-readme,"Ashira is the constant.",Signal,? at the boundary with Framing
+ashira-readme,"One project in C#, the next an experiment in Swift.",Framing,
+ashira-readme,"Every language brings its own IDE, and every IDE keeps things somewhere else - so before you can learn the language, you first have to learn where everything is.",Framing,? at the boundary with Reflection
+ashira-readme,"Ashira sits beside whatever you code in: it notices which project you're working on and keeps what doesn't change - commits, branches, releases, decisions - in the same place, one keystroke away.",Signal,
+ashira-readme,"It remembers for you, but never thinks for you.",Signal,? at the boundary with Reflection
+ashira-readme,"A project drifts.",Framing,
+ashira-readme,"A year in, features pile up and nobody remembers what they were for; code written for a good reason starts to look like a mistake; a tag says where the code is, but not what those months were about.",Framing,? at the boundary with Reflection
+ashira-readme,"Ashira keeps the answers - the purpose, each decision with its reason, what a run of releases was for - next to the part of the project they belong to.",Signal,
+ashira-readme,"It never writes them for you, and never decides for you.",Signal,
+ashira-readme,"The reasons are yours; Ashira only makes sure they're still there when you need them.",Signal,? at the boundary with Reflection
+ashira-readme,"Forgetting is a phase, not a failure.",Reflection,
+ashira-readme,"Friday evening, done for the day - and on Monday you spend twenty minutes finding where you stopped.",Framing,
+ashira-readme,"Mid-feature, a question comes up with no answer yet: stop now and you lose the flow, keep going and you forget it.",Framing,
+ashira-readme,"Ashira doesn't ask you to remember better.",Framing,? at the boundary with Signal
+ashira-readme,"It asks for one line, the moment it comes up - where you stopped, what's still open - and gives it back when you return.",Signal,
+ashira-readme,"You can put a project down for weeks; it will be waiting where you left it.",Signal,
+ashira-readme,"A stable part isn't finished.",Framing,? at the boundary with Reflection
+ashira-readme,"It just needs less of you.",Framing,? at the boundary with Reflection
+ashira-readme,"""Is the app ready?"" has no honest answer.",Reflection,NLTokenizer quote-question split risk
+ashira-readme,"Some parts have worked for weeks, some keep changing, some are only an idea.",Framing,
+ashira-readme,"Ashira lets you split a project into parts that grow on their own, each at its own stage - from an idea to something you no longer have to think about.",Signal,
+ashira-readme,"None of them is ever ""done"": a stable part can still change, it simply stops asking for your attention.",Signal,? at the boundary with Reflection
+ashira-readme,"One question with no answer becomes many with clear ones.",Reflection,? at the boundary with Framing
+ashira-readme,"A signal, never a lock.",Framing,? at the boundary with Reflection
+ashira-readme,"A part can only be as ready as what it stands on - and that's easy to miss when you're deep inside it.",Reflection,
+ashira-readme,"The same bug fixed twice usually means a rule nobody wrote down.",Reflection,
+ashira-readme,"Ashira points these out: a part resting on something less ready than itself, a rule not yet kept everywhere.",Signal,
+ashira-readme,"It says what it sees, and steps aside.",Signal,
+ashira-readme,"Nothing is ever blocked; whether it matters right now is your call.",Signal,
+ashira-readme,"Your project stays yours.",Signal,? at the boundary with Framing
+ashira-readme,"A tool that holds your project's memory has to be one you can trust with it.",Reflection,? at the boundary with Framing
+ashira-readme,"Everything stays on your Mac: no accounts, no cloud.",Signal,
+ashira-readme,"Your words are never rewritten or cut short.",Signal,
+ashira-readme,"Nothing changes in your repository until you've seen it and said yes.",Signal,
+ashira-readme,"What can be counted is counted by code; a model, if you turn one on, only ever helps with words.",Signal,
+ashira-readme,"And no update ever takes away what you've written.",Signal,
+ashira-readme,"The noise never stopped.",Reflection,? at the boundary with Filler
+ashira-readme,"You just stopped carrying it.",Reflection,? at the boundary with Filler
+ashira-readme,"A personal project, built and used every day by its author.",Signal,
+ashira-readme,"Quieta is the code name: you'll see it in the source, the targets, the Xcode project and the paths where Ashira keeps its data.",Signal,
+ashira-readme,"The app ships as Ashira.",Signal,
+ashira-readme,"Renaming everything inside would be a refactor of hundreds of lines for no gain, so the code keeps its first name - and Quieta lives on as the name of the default look: black, white and a little gold.",Signal,
