@@ -8,7 +8,7 @@ enum Config {
     static let modelPath = "Models/ProseAnalyzer.mlmodel"
     static let classes = ["Signal", "Framing", "Filler"]
     static let labelMap: [String: String] = ["Reflection": "Signal"]
-    static let alwaysInTraining: Set<String> = ["made-up"]
+    static let alwaysInTraining: Set<String> = ["made-up", "made-up-2"]
     static let parameters = MLTextClassifier.ModelParameters(
         validation: .split(strategy: .automatic),
         algorithm: .transferLearning(.bertEmbedding, revision: nil),

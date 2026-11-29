@@ -19,7 +19,7 @@ struct EvaluationResult {
 func crossValidate(_ input: DataFrame) throws -> EvaluationResult {
     let data = Config.useSynthetic
         ? input
-        : DataFrame(input.filter(on: "doc", String.self) { $0 != "made-up" })
+    : DataFrame(input.filter(on: "doc", String.self) { !$0!.hasPrefix("made-up") })
     let docs = Set(data["doc", String.self].compactMap { $0 })
         .subtracting(Config.alwaysInTraining)
         .sorted()

@@ -205,3 +205,163 @@ ashira-readme,"A personal project, built and used every day by its author.",Sign
 ashira-readme,"Quieta is the code name: you'll see it in the source, the targets, the Xcode project and the paths where Ashira keeps its data.",Signal,
 ashira-readme,"The app ships as Ashira.",Signal,
 ashira-readme,"Renaming everything inside would be a refactor of hundreds of lines for no gain, so the code keeps its first name - and Quieta lives on as the name of the default look: black, white and a little gold.",Signal,
+made-up-2,"This post is about finishing my first project with AI agent and conclusions.",Framing,intro
+made-up-2,"Here's how it usually goes when you start: you notice what code could let you build - something truly your own.",Framing,intro
+made-up-2,"The full story is on its page - here I only want what it taught me.",Framing,intro
+made-up-2,"Most self-help apps comfort you, motivate you in soft words, remind you about the habits you should maintain.",Framing,intro
+made-up-2,"A project starts small and fits in your head.",Framing,intro
+made-up-2,"Teams have whole ecosystems of tools for this.",Framing,intro
+made-up-2,"One project in C#, the next an experiment in Swift.",Framing,intro
+made-up-2,"Some parts have worked for weeks, some keep changing, some are only an idea.",Framing,intro
+made-up-2,"I'm opening this note with a quick look at why my menu bar side project got out of hand.",Framing,intro
+made-up-2,"Before diving into SwiftUI commits and localization strings, let's set the stage for how this whole mess began.",Framing,intro
+made-up-2,"Next, I want to walk through how I split a messy SwiftUI view into smaller pieces without breaking releases.",Framing,announcement
+made-up-2,"In the next section, I'll show what happened when I wired a local menu bar utility to git branches.",Framing,announcement
+made-up-2,"Here I'm going to cover the exact commits and version tags that went wrong during my first weekend build.",Framing,announcement
+made-up-2,"What follows is a short breakdown of how I handled AI-generated SwiftUI code on a side project.",Framing,announcement
+made-up-2,"Below I'll lay out why my README drifted out of sync with the actual macOS app.",Framing,announcement
+made-up-2,"Let's look closely at what changed when I started using feature branches on small personal tools.",Framing,announcement
+made-up-2,"Up next, I'll explain why adding localization halfway through a macOS app cost me an entire afternoon.",Framing,announcement
+made-up-2,"I'm about to share how I used AI to debug a stubborn SwiftUI state bug in a tiny utility.",Framing,announcement
+made-up-2,"In a moment, we'll get into the commit messages I wrote while learning macOS app structure.",Framing,announcement
+made-up-2,"First, let's check how a simple version bump turned into a tangled branch story.",Framing,announcement
+made-up-2,"That brings us to the real bottleneck: keeping a README honest as SwiftUI views change.",Framing,transition
+made-up-2,"Moving past the initial prototype, a different problem showed up right around version 0.2.",Framing,transition
+made-up-2,"So much for quick scripts - now I had an actual macOS app with branches and tags to track.",Framing,transition
+made-up-2,"With the basic SwiftUI layout out of the way, localization became the next headache.",Framing,transition
+made-up-2,"All of that led straight to a question about how much AI I wanted in my daily commits.",Framing,transition
+made-up-2,"Shifting gears from menu bar polish to git history, things got messy fast.",Framing,transition
+made-up-2,"After getting the side project to run on my Mac, the next hurdle was writing a clear README.",Framing,transition
+made-up-2,"Once I stopped treating every commit as final, a new habit had to take its place.",Framing,transition
+made-up-2,"Leaving the AI experiments aside for a second, let's look at plain old branch hygiene.",Framing,transition
+made-up-2,"From there, it was only a short hop to overcomplicating a tiny utility with too many versions.",Framing,transition
+made-up-2,"You tweak one SwiftUI modifier on a Friday night, and by Monday your local branch has three half-baked ideas.",Framing,scenario
+made-up-2,"Imagine opening an old side project only to find five untracked commits and a README from three versions ago.",Framing,scenario
+made-up-2,"Picture yourself adding localization strings at the end of a weekend sprint while an AI assistant suggests three different rewrites.",Framing,scenario
+made-up-2,"Suppose a tiny menu bar app starts with one toggle, then grows into six sheets and no clear version tag.",Framing,scenario
+made-up-2,"You ask AI to scaffold a SwiftUI view, paste it in, and suddenly half your commit history looks like guesswork.",Framing,scenario
+made-up-2,"Think about what happens when you rename a branch mid-refactor and forget to update the steps in your README.",Framing,scenario
+made-up-2,"You're learning to code on a macOS side project, everything compiles once, and then a missing localization key breaks a screen.",Framing,scenario
+made-up-2,"Say you push a quick fix straight to main during a late-night coding session without bumping the version.",Framing,scenario
+made-up-2,"A side project feels effortless at twenty commits, right up until you try to remember why a view was written that way.",Framing,scenario
+made-up-2,"You spend two hours fighting SwiftUI layout constraints with AI help, only to realize the real bug was a stale branch.",Framing,scenario
+made-up-2,"Maintaining a side project README while coding with AI is like patching a leaking bucket while running on a treadmill.",Framing,analogy
+made-up-2,"Treating every minor SwiftUI tweak like a major release is like putting a racing spoiler on a shopping cart.",Framing,analogy
+made-up-2,"Relying on AI to explain code you never wrote yourself is a bit like reading the plot summary instead of playing the level.",Framing,analogy
+made-up-2,"A sprawling git branch tree on a solo side project is basically a bowl of spaghetti with extra sauce.",Framing,analogy
+made-up-2,"Bolting localization onto a finished macOS app is like trying to rewire a house after the drywall is painted.",Framing,analogy
+made-up-2,"A menu bar utility that tries to do everything is like a Swiss army knife with five dull blades.",Framing,analogy
+made-up-2,"Learning to code purely by copy-pasting AI snippets is like learning to swim by watching someone else do laps.",Framing,analogy
+made-up-2,"Writing commit messages like 'fix stuff' across ten versions is like labeling every jar in the kitchen 'food'.",Framing,analogy
+made-up-2,"Letting a README rot while the SwiftUI code evolves is like leaving an old road map in the glovebox.",Framing,analogy
+made-up-2,"Jumping between five half-finished side projects is like opening ten browser tabs and wondering where the music is coming from.",Framing,analogy
+made-up-2,"Why do side projects always seem to need a README rewrite right when you want to ship a new version?",Framing,rhetorical-question
+made-up-2,"How many commits does it take before a 'quick' SwiftUI experiment turns into real maintenance?",Framing,rhetorical-question
+made-up-2,"Who hasn't opened an old branch and wondered what past-me was thinking with that version tag?",Framing,rhetorical-question
+made-up-2,"What happens when you let AI write the SwiftUI code before you even know how the state flows?",Framing,rhetorical-question
+made-up-2,"Why do localization keys always seem to go missing on the exact view you demo to someone?",Framing,rhetorical-question
+made-up-2,"How are you supposed to keep a menu bar utility small when every commit adds another feature?",Framing,rhetorical-question
+made-up-2,"Isn't it funny how a ten-line side project can still end up with four branches and a confusing README?",Framing,rhetorical-question
+made-up-2,"Where do you even start when you're learning to code and AI gives you three different answers in one prompt?",Framing,rhetorical-question
+made-up-2,"Why bother with clean version numbers if you're only building a weekend macOS tool for yourself?",Framing,rhetorical-question
+made-up-2,"What could possibly go wrong when you skip testing a localization change right before cutting a release?",Framing,rhetorical-question
+made-up-2,"I probably rambled way too much here.",Filler,self-comment
+made-up-2,"Writing this section took longer than I expected.",Filler,self-comment
+made-up-2,"My brain is honestly fried after debugging SwiftUI all afternoon XD.",Filler,self-comment
+made-up-2,"Looking back at my older branches makes me cringe a little bit :3.",Filler,self-comment
+made-up-2,"Anyway, I'll stop talking about myself now and move on.",Filler,self-comment
+made-up-2,"Honestly, I'm just typing whatever comes to mind at this point.",Filler,self-comment
+made-up-2,"I'm not even sure why I'm explaining my commit history like this in the middle of a post.",Filler,self-comment
+made-up-2,"Maybe that sounds a bit more dramatic than I meant when I started writing this paragraph.",Filler,self-comment
+made-up-2,"I'm probably overexplaining version tags and menu bar quirks again XD.",Filler,self-comment
+made-up-2,"Of course, there are probably better ways to handle this.",Filler,hedge
+made-up-2,"Nothing here is set in stone, obviously (just saying).",Filler,hedge
+made-up-2,"That's just how things worked out for me on this particular side project.",Filler,hedge
+made-up-2,"Maybe it's just me, or maybe this whole localization thing feels a bit weird.",Filler,hedge
+made-up-2,"I might be completely off base here since I'm mostly guessing as I go along with this.",Filler,hedge
+made-up-2,"Not that anyone asked for my opinion on AI coding tools, and I could easily be mistaken anyway.",Filler,hedge
+made-up-2,"I guess my SwiftUI branch habits might seem kind of random to someone else.",Filler,hedge
+made-up-2,"Sort of feels like my README notes are mostly guesswork at this point.",Filler,hedge
+made-up-2,"It's possible I'm reading too much into how AI shapes early version commits.",Filler,hedge
+made-up-2,"Wild how fast things change!",Filler,exclamation
+made-up-2,"Who would have thought?!",Filler,exclamation
+made-up-2,"Funny how a tiny side project turns into a whole thing!",Filler,exclamation
+made-up-2,"Can you believe how messy git branches can get sometimes?!",Filler,exclamation
+made-up-2,"What a ride this whole learning to code journey has been!",Filler,exclamation
+made-up-2,"Isn't it wild how you open one file and suddenly an entire afternoon just disappears out of nowhere?!",Filler,exclamation
+made-up-2,"Whoa, look at how many versions my little SwiftUI utility racked up in a week!",Filler,exclamation
+made-up-2,"Man, localization bugs really pop up out of nowhere when you least expect them!",Filler,exclamation
+made-up-2,"Crazy how much a README can change after two AI-assisted commits!",Filler,exclamation
+made-up-2,"Built for developers who care.",Filler,marketing
+made-up-2,"Experience a smoother macOS workflow today.",Filler,marketing
+made-up-2,"Designed from the ground up with simplicity in mind.",Filler,marketing
+made-up-2,"Take your daily SwiftUI development to the next level.",Filler,marketing
+made-up-2,"Everything you need, right where you expect it to be.",Filler,marketing
+made-up-2,"Crafted with attention to every single detail across every release.",Filler,marketing
+made-up-2,"Elevate the way you organize your local projects without anything getting in your way.",Filler,marketing
+made-up-2,"A fresh approach to modern desktop utilities that feels right at home on your Mac from day one.",Filler,marketing
+made-up-2,"Unlock effortless SwiftUI localization and version clarity across every single project.",Filler,marketing
+made-up-2,"It is what it is.",Filler,platitude
+made-up-2,"Things happen for a reason.",Filler,platitude
+made-up-2,"At the end of the day, code is just code.",Filler,platitude
+made-up-2,"Sometimes you just have to step back and look at the bigger picture.",Filler,platitude
+made-up-2,"You never really know how things are going to turn out until you actually see them happen in front of you.",Filler,platitude
+made-up-2,"When all is said and done, everything usually finds a way to sort itself out one way or another.",Filler,platitude
+made-up-2,"Every step forward is still part of the journey when you're learning.",Filler,platitude
+made-up-2,"Good things take time when you're building something of your own.",Filler,platitude
+made-up-2,"You live and you learn with every commit you make.",Filler,platitude
+made-up-2,"Basically, it's just the exact same thing all over again.",Filler,repetition
+made-up-2,"In other words, nothing really changed from the previous version.",Filler,repetition
+made-up-2,"To put it simply, it works the way it works.",Filler,repetition
+made-up-2,"Like I mentioned earlier in that other section, this whole part is pretty much the exact same story.",Filler,repetition
+made-up-2,"As I just said a moment ago, the branch stayed pretty much the same.",Filler,repetition
+made-up-2,"I tagged v0.4.0 on the macOS menu bar app and pushed the commit to main.",Signal,counterexample
+made-up-2,"My SwiftUI side project currently has 42 commits across three feature branches.",Signal,counterexample
+made-up-2,"I moved all localized strings from hardcoded SwiftUI text views into Localizable.xcstrings.",Signal,counterexample
+made-up-2,"The menu bar utility uses NSPopover to show recent commit hashes when clicked.",Signal,counterexample
+made-up-2,"I updated the README installation section after renaming the Xcode scheme.",Signal,counterexample
+made-up-2,"For this side project, I had AI generate unit tests first while I wrote the SwiftUI layout.",Signal,counterexample
+made-up-2,"I deleted two stale branches after merging the version 1.1.0 pull request.",Signal,counterexample
+made-up-2,"Learning to code on macOS started with a single-file SwiftUI sheet and zero tests.",Signal,counterexample
+made-up-2,"The app reads the local git HEAD commit and displays it in the menu bar popover.",Signal,counterexample
+made-up-2,"I bumped the build number to 14 before archiving the macOS utility.",Signal,counterexample
+made-up-2,"Localization keys are checked in a small script before I tag a new release.",Signal,counterexample
+made-up-2,"I asked AI to explain every SwiftUI binding change before committing it to the branch.",Signal,counterexample
+made-up-2,"The README lists four keyboard shortcuts and the minimum macOS version required.",Signal,counterexample
+made-up-2,"I split the SwiftUI settings screen into three separate files on a dedicated branch.",Signal,counterexample
+made-up-2,"Version 0.9.0 shipped without localization for Polish strings.",Signal,counterexample
+made-up-2,"I keep side project drafts in local git branches instead of pushing unfinished code to main.",Signal,counterexample
+made-up-2,"The menu bar icon switches state whenever a background build finishes on my Mac.",Signal,counterexample
+made-up-2,"I wrote 18 commits over two weekends while learning SwiftUI state management.",Signal,counterexample
+made-up-2,"AI drafted the first version of the README, and I edited every section by hand.",Signal,counterexample
+made-up-2,"I reverted commit 7a3c19e after a SwiftUI list broke on macOS.",Signal,counterexample
+made-up-2,"Each release branch stays open until the version tag and README notes match.",Signal,counterexample
+made-up-2,"I added a status item to the macOS menu bar that shows the active branch name.",Signal,counterexample
+made-up-2,"While learning to code, I tracked every bug fix in a plain text log alongside my commits.",Signal,counterexample
+made-up-2,"I moved the localization table out of the main view model into its own helper struct.",Signal,counterexample
+made-up-2,"The side project went from v0.1.0 to v0.3.0 in six days of evening work.",Signal,counterexample
+made-up-2,"I used AI to spot a missing closure capture in my SwiftUI menu bar code.",Signal,counterexample
+made-up-2,"Every commit on the localization branch touches only string catalogs and view labels.",Signal,counterexample
+made-up-2,"I kept the README under 120 lines so setup steps stay easy to scan.",Signal,counterexample
+made-up-2,"I created a separate branch for experimenting with AI-suggested SwiftUI animations.",Signal,counterexample
+made-up-2,"Version 1.0.2 fixed a crash when opening the menu bar window on a second display.",Signal,counterexample
+made-up-2,"Skipping version numbers early on makes later release notes harder to trust.",Reflection,counterexample
+made-up-2,"A side project only stays manageable when branches have a clear purpose before you start coding.",Reflection,counterexample
+made-up-2,"Putting off localization until the SwiftUI screens are finished usually doubles the cleanup work.",Reflection,counterexample
+made-up-2,"Letting AI write code you cannot debug alone slows you down the moment a real bug hits.",Reflection,counterexample
+made-up-2,"A README that falls behind the code quickly stops helping anyone, including its author.",Reflection,counterexample
+made-up-2,"Small macOS utilities work best when each commit changes one clear thing.",Reflection,counterexample
+made-up-2,"When you are learning to code, reading error messages carefully teaches more than guessing with AI.",Reflection,counterexample
+made-up-2,"Over-engineering a weekend side project with heavy branching often kills momentum.",Reflection,counterexample
+made-up-2,"Clear commit history matters most weeks later when you forget why a line exists.",Reflection,counterexample
+made-up-2,"SwiftUI views stay much easier to reason about when state lives in predictable places.",Reflection,counterexample
+made-up-2,"Unfinished branches piling up on a side project are usually a sign of scope creep.",Reflection,counterexample
+made-up-2,"Using AI as a tutor beats using AI as a shortcut when you are still learning fundamentals.",Reflection,counterexample
+made-up-2,"Good version tags give you a reliable anchor when experiments go sideways.",Reflection,counterexample
+made-up-2,"A menu bar app loses its charm the moment it demands constant configuration.",Reflection,counterexample
+made-up-2,"Writing down how a feature works while it is fresh saves hours of guesswork later.",Reflection,counterexample
+made-up-2,"Rushing straight to main on a side project turns small mistakes into annoying rollbacks.",Reflection,counterexample
+made-up-2,"Learning to code takes longer when every hard part gets handed off to an AI prompt.",Reflection,counterexample
+made-up-2,"Consistent naming across views, branches, and versions keeps small codebases calm.",Reflection,counterexample
+made-up-2,"A concise README often beats a long one that nobody updates after v0.2.",Reflection,counterexample
+made-up-2,"Every side project teaches you something different about how you actually work when nobody is watching.",Reflection,counterexample
