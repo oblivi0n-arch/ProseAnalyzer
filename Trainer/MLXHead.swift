@@ -7,6 +7,7 @@ import TabularData
 extension Config {
     static let epochs = 150
     static let learningRate: Float = 0.01
+    static let seed: UInt64 = 42
 }
 
 func classIndex(_ label: String) -> Int32 {
@@ -33,6 +34,7 @@ func sampleWeights(_ samples: [Sample]) -> MLXArray {
 }
 
 func trainHead(_ train: [Sample]) -> Linear {
+    MLXRandom.seed(Config.seed)
     let (x, y) = makeArrays(train)
     let w = sampleWeights(train)
     let model = Linear(x.shape[1], Config.classes.count)
