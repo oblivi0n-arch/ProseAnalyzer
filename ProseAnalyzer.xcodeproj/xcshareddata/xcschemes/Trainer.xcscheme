@@ -62,6 +62,10 @@
          </CommandLineArgument>
          <CommandLineArgument
             argument = "mlx-eval"
+            isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "mlx-context"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

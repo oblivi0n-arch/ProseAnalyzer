@@ -62,8 +62,9 @@ func predict(_ model: Linear, _ samples: [Sample]) -> [Int] {
     return model(x).argMax(axis: 1).asArray(Int32.self).map { Int($0) }
 }
 
-func crossValidateMLX(_ input: DataFrame) -> EvaluationResult {
-    let samples = buildSamples(from: applySyntheticPolicy(input))
+func crossValidateMLX(_ input: DataFrame, useContext: Bool = false) -> EvaluationResult {
+    let base = buildSamples(from: applySyntheticPolicy(input))
+    let samples = useContext ? addContext(base) : base
     let docs = Set(samples.map { $0.doc }).filter { !isSynthetic($0) }.sorted()
 
     var confusion: Confusion = [:]

@@ -65,6 +65,11 @@ case "mlx-sanity":
         pair.0.label == Config.classes[pair.1]
     }.count
     print("in-sample accuracy: \(hits) from \(samples.count)")
+case "mlx-context":
+    print("EXPLORATORY: previous + current sentence (1024 dims)")
+    let result = crossValidateMLX(data, useContext: true)
+    printMetrics(result.confusion)
+    printConfusion(result.confusion)
 default:
     print("Usage: Trainer [eval|export]")
 }

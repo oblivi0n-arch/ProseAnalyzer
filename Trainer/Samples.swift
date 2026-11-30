@@ -36,3 +36,19 @@ func probeSamples(_ data: DataFrame) {
         print("\(name): \(samples.filter { $0.label == name }.count)")
     }
 }
+
+func addContext(_ samples: [Sample]) -> [Sample] {
+    guard let dim = samples.first?.vector.count else { return samples }
+    let zero = [Float](repeating: 0, count: dim)
+    var result: [Sample] = []
+    for (i, s) in samples.enumerated() {
+        let previous: [Float]
+        if i > 0, samples[i - 1].doc == s.doc {
+            previous = samples[i - 1].vector
+        } else {
+            previous = zero
+        }
+        result.append(Sample(doc: s.doc, text: s.text, label: s.label, vector: previous + s.vector))
+    }
+    return result
+}
