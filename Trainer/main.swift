@@ -70,6 +70,19 @@ case "mlx-context":
     let result = crossValidateMLX(data, useContext: true)
     printMetrics(result.confusion)
     printConfusion(result.confusion)
+case "dist":
+    let applied = applySyntheticPolicy(data)
+    printDistribution(of: applied, title: "Training set (after synthetic policy)")
+    let real = DataFrame(applied.filter(on: "doc", String.self) { !isSynthetic($0 ?? "") })
+    printDistribution(of: real, title: "Evaluation set (real documents only)")
+    let docs = Set(real["doc", String.self].compactMap { $0 })
+    print("\nFolds: \(docs.count), evaluated sentences: \(real.rows.count)")
+    for doc in docs.sorted() {
+        let part = DataFrame(real.filter(on: "doc", String.self) { $0 == doc })
+        let labels = part["label", String.self].map { $0 ?? "" }
+        let counts = Config.classes.map { name in labels.filter { $0 == name }.count }
+        print("\(doc.padding(toLength: 22, withPad: " ", startingAt: 0)) \(counts) total \(labels.count)")
+    }
 default:
-    print("Usage: Trainer [eval|export]")
+    print("Usage: Trainer [eval|mlx-eval|mlx-context|export|dist|probe|mlx|mlx-sanity]")
 }

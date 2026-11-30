@@ -66,6 +66,10 @@
          </CommandLineArgument>
          <CommandLineArgument
             argument = "mlx-context"
+            isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "dist"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
