@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/ml-explore/mlx-swift",
+      "version": {
+        "up-to-next-minor-version": "0.33.0",
+      },
+    },
+  ],
   "files": [
     { "path": "Version.xcconfig", "target-membership": [ "ProseAnalyzer/resources" ] },
     { "kind": "folder", "path": "ProseAnalyzer", "target-membership": [ "ProseAnalyzer" ] },
@@ -31,7 +40,13 @@
         {
           "target": "ProseAnalyzer",
           "exclusions": [
+            "labeled_v2.csv",
             "toy_sample.csv",
+          ],
+        }, {
+          "build-phase": "ProseAnalyzer/compile-sources",
+          "inclusions": [
+            "labeled_v2.csv",
           ],
         },
       ],
@@ -88,6 +103,21 @@
           "name": "Copy Files",
           "relative-path": "/usr/share/man/man1/",
           "scope": "install",
+        },
+      ],
+      "package-product-members": [
+        {
+          "package": "mlx-swift",
+          "product-name": "MLX",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "mlx-swift",
+          "product-name": "MLXNN",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "mlx-swift",
+          "product-name": "MLXOptimizers",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {
