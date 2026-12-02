@@ -6,8 +6,13 @@ import NaturalLanguage
 enum Config {
     static let dataPath = "data/labeled_v3.csv"
     static let modelPath = "Models/ProseAnalyzer.mlmodel"
-    static let classes = ["Signal", "Framing", "Filler"]
+    ///classes for dataset labeled.csv & labeled_v2.csv
+    //static let classes = ["Signal", "Framing", "Filler"]
+    ///classes for dataset labeled_v3.csv only
+    static let classes = ["Qualification", "Illustration", "Assertion"]
+    //label map for merging classes in labeled.csv
     static let labelMap: [String: String] = ["Reflection": "Signal"]
+    
     static let parameters = MLTextClassifier.ModelParameters(
         validation: .split(strategy: .automatic),
         algorithm: .transferLearning(.bertEmbedding, revision: nil),
