@@ -4,6 +4,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-02
+
+_Corpus v3 with redefined classes (Qualification, Illustration, Assertion) and its experiments._
+
+Third checkpoint. The last iteration of model training is done and results are frozen; the final test on the held-out post is not run yet.
+
+Added
+* Corpus v3: 13 real documents, 427 sentences, no synthetic data, labeled with the new function-based classes (ADR 7)
+* Fragments shorter than 4 words excluded before labeling
+* Runs on v3 for Create ML, MLX head and MLX head with context (LODO, 13 folds)
+* Runs on `labeled.csv` (four classes and three after merging) added to the results for completeness
+* Project site: runs, conclusions and ADR 8 (final test protocol)
+
+Results (LODO, one run per variant after determinism check, baseline always reported)
+* v3, baseline 66.0% accuracy / about 26% macro F1: Create ML 66% / 32%, MLX 64% / 52%, MLX with context 66% / 49%
+
+Known limitations
+* Accuracy stays at or below the baseline; macro F1 is far above it, but only the MLX variants
+* Qualification is the weakest class (F1 about 35% for MLX)
+* Labels come from an LLM first and my review second; results are not comparable with v1 or v2 (different classes)
+* Single runs, no confidence intervals; differences of 1-3 points are noise
+* MLX export not implemented
+
+Next: final test on the held-out post (MLX head, selected by macro F1)
+
 ## [0.2.0] - 2026-12-02
 
 _MLX training loop, versioned corpora and the end of the three-class iteration._
