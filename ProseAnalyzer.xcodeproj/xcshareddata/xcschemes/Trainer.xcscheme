@@ -70,6 +70,10 @@
          </CommandLineArgument>
          <CommandLineArgument
             argument = "dist"
+            isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "mlx-export"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

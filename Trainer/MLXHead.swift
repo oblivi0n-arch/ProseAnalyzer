@@ -85,3 +85,45 @@ func crossValidateMLX(_ input: DataFrame, useContext: Bool = false) -> Evaluatio
     }
     return EvaluationResult(confusion: confusion, mistakes: mistakes)
 }
+
+extension Config {
+    static let mlxDir = "Models/mlx"
+    static func mlxWeightsPath(useContext: Bool) -> String {
+        "\(mlxDir)/head\(useContext ? "-context" : "").safetensors"
+    }
+}
+
+func saveHead(_ model: Linear, to path: String) throws {
+    let url = URL(fileURLWithPath: path)
+    try FileManager.default.createDirectory(
+        at: url.deletingLastPathComponent(),
+        withIntermediateDirectories: true
+    )
+    let weights = Dictionary(uniqueKeysWithValues: model.parameters().flattened())
+    try save(arrays: weights, url: url)
+}
+
+func loadHead(from path: String, inputDim: Int) throws -> Linear {
+    let weights = try loadArrays(url: URL(fileURLWithPath: path))
+    let model = Linear(inputDim, Config.classes.count)
+    try model.update(parameters: ModuleParameters.unflattened(weights), verify: [.all])
+    eval(model)
+    return model
+}
+
+func exportMLX(from data: DataFrame) throws {
+    let base = buildSamples(from: applySyntheticPolicy(data))
+    for useContext in [false, true] {
+        let samples = useContext ? addContext(base) : base
+        let dim = samples[0].vector.count
+        print("\nTraining \(useContext ? "with context" : "plain"): \(samples.count) sentences, \(dim) dims")
+        let model = trainHead(samples)
+        let path = Config.mlxWeightsPath(useContext: useContext)
+        try saveHead(model, to: path)
+
+        // round-trip check: reloaded weights must give identical predictions
+        let reloaded = try loadHead(from: path, inputDim: dim)
+        let same = predict(model, samples) == predict(reloaded, samples)
+        print("Saved \(path), round-trip predictions identical: \(same)")
+    }
+}

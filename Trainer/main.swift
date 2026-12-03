@@ -83,6 +83,8 @@ case "dist":
         let counts = Config.classes.map { name in labels.filter { $0 == name }.count }
         print("\(doc.padding(toLength: 22, withPad: " ", startingAt: 0)) \(counts) total \(labels.count)")
     }
+case "mlx-export":
+    try exportMLX(from: data)
 default:
-    print("Usage: Trainer [eval|mlx-eval|mlx-context|export|dist|probe|mlx|mlx-sanity]")
+    print("Usage: Trainer [eval|mlx-eval|mlx-context|export|dist|probe|mlx|mlx-sanity|mlx-export]")
 }
