@@ -16,6 +16,16 @@ struct EvaluationResult {
     var mistakes: [Mistake]
 }
 
+// Unlike String.padding(toLength:), this never cuts a long text short.
+func pad(_ text: String, _ width: Int) -> String {
+    text.count >= width ? text : text + String(repeating: " ", count: width - text.count)
+}
+
+extension Config {
+    // Width of the first column: the longest class name plus 2 spaces.
+    static var nameWidth: Int { (classes.map { $0.count }.max() ?? 0) + 2 }
+}
+
 func crossValidate(_ input: DataFrame) throws -> EvaluationResult {
     let data = applySyntheticPolicy(input)
     let docs = Set(data["doc", String.self].compactMap { $0 })
@@ -54,8 +64,12 @@ func crossValidate(_ input: DataFrame) throws -> EvaluationResult {
 }
 
 func printMetrics(_ confusion: Confusion) {
+    let nameW = Config.nameWidth
     var correct = 0, total = 0
-    print("\nClass        precision  recall  sentences")
+    var recalls: [Double] = []
+    var f1s: [Double] = []
+
+    print("\n" + pad("Class", nameW) + pad("precision", 11) + pad("recall", 8) + "sentences")
     for name in Config.classes {
         let tp = confusion[name]?[name] ?? 0
         let actual = confusion[name]?.values.reduce(0, +) ?? 0
@@ -64,43 +78,38 @@ func printMetrics(_ confusion: Confusion) {
         let recall = actual == 0 ? 0 : Double(tp) / Double(actual)
         correct += tp
         total += actual
-        print("\(name.padding(toLength: 12, withPad: " ", startingAt: 0)) \(Int(precision * 100))%       \(Int(recall * 100))%     \(actual)")
+        print(pad(name, nameW) + pad("\(Int(precision * 100))%", 11) + pad("\(Int(recall * 100))%", 8) + "\(actual)")
+        if actual > 0 {                       // classes absent from the test set are skipped
+            recalls.append(recall)
+            f1s.append(precision + recall == 0 ? 0 : 2 * precision * recall / (precision + recall))
+        }
     }
+
     print("\nOverall accuracy: \(total == 0 ? 0 : correct * 100 / total)% (\(correct) from \(total))")
     let majority = Config.classes.map { confusion[$0]?.values.reduce(0, +) ?? 0 }.max() ?? 0
     print("Base (always the largest class): \(total == 0 ? 0 : majority * 100 / total)%")
-    
-    let recalls = Config.classes.compactMap { name -> Double? in
-        let actual = confusion[name]?.values.reduce(0, +) ?? 0
-        guard actual > 0 else { return nil }
-        return Double(confusion[name]?[name] ?? 0) / Double(actual)
-    }
-    let macro = recalls.isEmpty ? 0 : recalls.reduce(0, +) / Double(recalls.count)
-    print("Average recall by class: \(Int(macro * 100))% (guess: \(100 / max(recalls.count, 1))%)")
-    
-    var f1s: [Double] = []
-    for name in Config.classes {
-        let tp = confusion[name]?[name] ?? 0
-        let actual = confusion[name]?.values.reduce(0, +) ?? 0
-        let predicted = Config.classes.map { confusion[$0]?[name] ?? 0 }.reduce(0, +)
-        guard actual > 0 else { continue }
-        let p = predicted == 0 ? 0 : Double(tp) / Double(predicted)
-        let r = Double(tp) / Double(actual)
-        f1s.append(p + r == 0 ? 0 : 2 * p * r / (p + r))
-    }
+
+    let macroRecall = recalls.isEmpty ? 0 : recalls.reduce(0, +) / Double(recalls.count)
+    print("Average recall by class: \(Int(macroRecall * 100))% (guess: \(100 / max(recalls.count, 1))%)")
+
     let macroF1 = f1s.isEmpty ? 0 : f1s.reduce(0, +) / Double(f1s.count)
     print("Average F1 by class: \(Int(macroF1 * 100))%")
+
+    // Majority baseline macro F1: the largest class gets precision = its share and
+    // recall = 1, every other class gets F1 = 0; then average over present classes.
+    let share = total == 0 ? 0 : Double(majority) / Double(total)
+    let majorityF1 = 2 * share / (1 + share)
+    let baseMacroF1 = f1s.isEmpty ? 0 : majorityF1 / Double(f1s.count)
+    print("Base F1 (always the largest class): \(Int(baseMacroF1 * 100))%")
 }
 
 func printConfusion(_ confusion: Confusion) {
-    func cell(_ text: String, _ width: Int) -> String {
-        text.padding(toLength: width, withPad: " ", startingAt: 0)
-    }
+    let w = Config.nameWidth
     print("\nrow = ground truth class, column = predicted class")
-    print(cell("", 13) + Config.classes.map { cell($0, 11) }.joined())
+    print(pad("", w) + Config.classes.map { pad($0, w) }.joined())
     for truth in Config.classes {
-        let cells = Config.classes.map { cell(String(confusion[truth]?[$0] ?? 0), 11) }.joined()
-        print(cell(truth, 13) + cells)
+        let cells = Config.classes.map { pad(String(confusion[truth]?[$0] ?? 0), w) }.joined()
+        print(pad(truth, w) + cells)
     }
 }
 

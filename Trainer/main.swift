@@ -37,6 +37,10 @@ func exportModel(from data: DataFrame) throws {
 }
 
 let mode = CommandLine.arguments.dropFirst().first ?? "eval"
+if mode == "final-test" {
+    try finalTest()
+    exit(0)
+}
 let data = try loadDataset()
 printDistribution(of: data, title: "Dataset")
 
@@ -45,7 +49,7 @@ case "eval":
     let result = try crossValidate(data)
     printMetrics(result.confusion)
     printConfusion(result.confusion)
-    printMistakes(result.mistakes, truth: "Framing")
+    for name in Config.classes { printMistakes(result.mistakes, truth: name, limit: 5) }
 case "export":
     try exportModel(from: data)
 case "probe":
@@ -56,7 +60,7 @@ case "mlx-eval":
     let result = crossValidateMLX(data)
     printMetrics(result.confusion)
     printConfusion(result.confusion)
-    printMistakes(result.mistakes, truth: "Framing")
+    for name in Config.classes { printMistakes(result.mistakes, truth: name, limit: 5) }
 case "mlx-sanity":
     let samples = buildSamples(from: applySyntheticPolicy(data))
     let model = trainHead(samples)
@@ -86,5 +90,5 @@ case "dist":
 case "mlx-export":
     try exportMLX(from: data)
 default:
-    print("Usage: Trainer [eval|mlx-eval|mlx-context|export|dist|probe|mlx|mlx-sanity|mlx-export]")
+    print("Usage: Trainer [eval|mlx-eval|mlx-context|export|dist|probe|mlx|mlx-sanity|mlx-export|final-test]")
 }

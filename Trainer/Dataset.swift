@@ -43,7 +43,7 @@ func printDistribution(of data: DataFrame, title: String) {
         let count = labels.filter { $0 == name }.count
         let percent = total == 0 ? 0 : Double(count) / Double(total) * 100
         let bar = String(repeating: "█", count: count / 2)
-        print("\(name.padding(toLength: 11, withPad: " ", startingAt: 0)) \(count)  (\(Int(percent))%) \(bar)")
+        print("\(pad(name, Config.nameWidth)) \(count)  (\(Int(percent))%) \(bar)")
     }
     
     let unknown = labels.filter { !Config.classes.contains($0) }.count
