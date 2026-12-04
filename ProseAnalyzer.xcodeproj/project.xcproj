@@ -20,6 +20,26 @@
     },
   ],
   "files": [
+    {
+      "kind": "folder",
+      "path": "Docs",
+      "target-membership": [
+        "ProseAnalyzer",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "ProseAnalyzer",
+          "exclusions": [
+            "create_ml_v3.png",
+            "final-test-mlx-+.png",
+            "final-test-mlx.png",
+            "final-test-rule-baseline.png",
+            "mlx_+_v3.png",
+            "mlx_v3.png",
+          ],
+        },
+      ],
+    },
     { "path": "Version.xcconfig", "target-membership": [ "ProseAnalyzer/resources" ] },
     { "kind": "folder", "path": "ProseAnalyzer", "target-membership": [ "ProseAnalyzer" ] },
     { "kind": "folder", "path": "Trainer", "target-membership": [ "Trainer" ] },
