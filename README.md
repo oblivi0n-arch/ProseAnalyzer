@@ -6,7 +6,7 @@ A sentence classifier for technical writing, trained and evaluated in Swift. It 
 
 The full write-up of the assignment (including: the way to get to this point, ADRs, results and conclusions) is on my page: 
 
-**https://klinga.pages.dev/branches/prose-analyzer**
+[ProseAnalyzer](https://klinga.pages.dev/branches/prose-analyzer)
 
 If the link somehow doesn't work, go to: my profile on GitHub-> link to the main page of my website -> branches -> prose-analyzer
 
