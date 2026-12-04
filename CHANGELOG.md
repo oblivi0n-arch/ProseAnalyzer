@@ -4,6 +4,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-04
+
+_Final test on the held-out post, MLX export and rule baseline._
+
+Fourth checkpoint. The final test is run and reported; further work on model training is stopped and the project is archived.
+
+## Added
+
+* MLX export: `mlx-export` trains MLX head and MLX head with context on all of v3 and saves the weights (safetensors, 512 and 1024 inputs) to `Models/mlx/`, with a save/load round-trip check
+* Held-out post `data/heldout_post.csv`: 84 sentences in text order, markdown markup removed before the test, never read by the training or evaluation modes
+* `final-test` mode: loads the saved weights and runs each model once on the post, nothing is trained
+* Rule baseline (`RuleBaseline.swift`): keyword list from the class definitions in ADR 7, no training
+* Baseline macro F1 in the metrics output, and the number of sentences on which the two MLX models differ
+* Output formatting: full class names, fixed-width columns, separated confusion matrix; mistakes are printed for every class
+* README rewritten: results, final test, instructions for reproducing it
+
+Results (final test, 84 sentences: 47 Assertion, 22 Illustration, 15 Qualification; one run per model, baselines always reported)
+
+* Majority baseline 56.0% accuracy / 23.9% macro F1
+* Rule baseline 84.5% / 78.3%
+* MLX head 66.7% / 57.0%
+* MLX head with context 71.4% / 64.0%
+* The two MLX models differ on 20 of 84 sentences; 60 vs 56 correct sentences counts as a tie by the ADR 8 protocol
+
+Known limitations
+
+* One post and 84 sentences; Qualification has 15, so one sentence moves its recall by almost 7 points
+* Both MLX variants beat the majority baseline but neither beats the rule baseline; most of its Illustration score comes from the question mark (17 of 22 Illustration sentences are questions, noticed after the test)
+* Each model run once, from one training seed; the result says nothing about other authors
+* Labels come from an LLM first and my review second; 9 sentences marked as close calls between two classes
+* Create ML was not tested on the post
+* The saved weights depend on NLEmbedding vectors (trained on macOS 27.2.1); on other versions results may differ slightly
+
 ## [0.3.0] - 2026-12-02
 
 _Corpus v3 with redefined classes (Qualification, Illustration, Assertion) and its experiments._
