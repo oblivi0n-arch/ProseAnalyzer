@@ -45,7 +45,7 @@ I tend to ramble and pad my writing, and I dislike writing documentation. The go
 
 The project is structured in Xcode with two targets:
 
-- **Trainer **– a Command Line Tool responsible for preparing data and training the model (the main point in this repository that this README focuses on).
+- **Trainer**– a Command Line Tool responsible for preparing data and training the model (the main point in this repository that this README focuses on).
 - **App** – a macOS application, kept conditional on whether the model’s results justify building an interface around it. Because the dataset is built from one author’s documents and writing style, the classifier is inherently personal and may not generalize to other writers. It does have some foundation, but it remains unfinished.
 
 ## Classes
@@ -56,7 +56,7 @@ The project is structured in Xcode with two targets:
 | **Illustration** | A concrete scene, an explicit example, an analogy or hypothetical, or an opening or rhetorical question |
 | **Assertion** | A declarative statement of fact, mechanism, decision, instruction, number or conclusion (the default class) |
 
-Earlier iterations used Signal / Framing / Filler (and a fourth class, Reflection). *Framing* ended up as a residual class, so the classes were redefined by sentence function (see the project site, ADR 7). Results are not comparable across class sets.
+Earlier iterations used Signal / Framing / Filler (and a fourth class, Reflection). *Framing* ended up as a residual class, so the classes were redefined by sentence function (see the project site, ADR-007). Results are not comparable across class sets.
 
 ## Data
 
@@ -106,15 +106,15 @@ Terminal output of the three runs:
 
 `eval` – Create ML:
 
-![Create ML results on labeled_v3.csv](docs/create_ml_v3.png)
+![Create ML results on labeled_v3.csv](Docs/create_ml_v3.png)
 
 `mlx-eval` – MLX Head:
 
-![MLX Head results on labeled_v3.csv](docs/mlx_v3.png)
+![MLX Head results on labeled_v3.csv](Docs/mlx_v3.png)
 
 `mlx-context` – MLX Head with Context:
 
-![MLX Head with Context results on labeled_v3.csv](docs/mlx_+_v3.png)
+![MLX Head with Context results on labeled_v3.csv](Docs/mlx_+_v3.png)
 
 ### Second dataset (`labeled_v2.csv`): 6 real documents, 241 sentences
 
@@ -196,15 +196,15 @@ Terminal output of the run:
 
 Baseline rule:
 
-![Baseline rule results on  final test](docs/final-test-rule-baseline.png)
+![Baseline rule results on  final test](Docs/final-test-rule-baseline.png)
 
 `mlx-eval` – MLX Head:
 
-![MLX Head results on  final test, trained on labeled_v3.csv](docs/final-test-mlx.png)
+![MLX Head results on  final test, trained on labeled_v3.csv](Docs/final-test-mlx.png)
 
 `mlx-context` – MLX Head with Context:
 
-![MLX Head with Context results on  final test, trained on labeled_v3.csv](docs/final-test-mlx-+.png)
+![MLX Head with Context results on  final test, trained on labeled_v3.csv](Docs/final-test-mlx-+.png)
 
 
 ### What it shows
@@ -212,7 +212,7 @@ Baseline rule:
 - Both models learned something: they are 10.7 and 15.5 points above the majority baseline in accuracy, and far above it in macro F1.
 - Neither beats the rule baseline, which scores higher on both metrics. On this post, a short list of keywords and the question mark carried more of the signal than a sentence embedding with a linear layer.
 - The two MLX variants are a tie by the protocol: 60 vs 56 correct sentences is a difference of 4 of 84. The context variant is ahead in this single run, and the head was ahead in macro F1 under cross-validation, so the data does not separate them.
-- Looking at the post after the test (an explanation, not a result): every question in it is labeled Illustration (17 of 17), and questions make up 17 of its 22 Illustration sentences, so the rule gets most of that class from the question mark alone. The rule is also conservative: it never labeled a sentence Qualification or Illustration wrongly (precision 100% for both), but it missed 9 of 15 Qualification sentences and sent them to the default class. This matches the risk named in ADR 7: classes defined partly by cues make a simple rule hard to beat.
+- Looking at the post after the test (an explanation, not a result): every question in it is labeled Illustration (17 of 17), and questions make up 17 of its 22 Illustration sentences, so the rule gets most of that class from the question mark alone. The rule is also conservative: it never labeled a sentence Qualification or Illustration wrongly (precision 100% for both), but it missed 9 of 15 Qualification sentences and sent them to the default class. This matches the risk named in ADR-007: classes defined partly by cues make a simple rule hard to beat.
 
 ### Limits
 
